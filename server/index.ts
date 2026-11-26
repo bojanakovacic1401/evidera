@@ -5,6 +5,6 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error("PORT mora biti ceo broj između 1 i 65535.");
 }
 
-createApp().listen(port, "127.0.0.1", () => {
+createApp().listen(port, "0.0.0.0", () => {
   console.log(`Evidera je dostupan na http://127.0.0.1:${port}`);
 });
