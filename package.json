@@ -1,0 +1,43 @@
+{
+  "name": "evidera",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch --env-file-if-exists=.env --import tsx server/index.ts",
+    "dev:web": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/assessment.test.ts tests/api.test.ts tests/ai.test.ts",
+    "build": "npm run typecheck && vite build",
+    "start": "node --env-file-if-exists=.env --import tsx server/index.ts",
+    "demo": "npm run build && npm start"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@mozaik-ai/core": "4.2.0",
+    "csv-parse": "7.0.3",
+    "express": "5.3.0",
+    "lucide-react": "1.80.0",
+    "pdfkit": "0.21.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "unpdf": "2.2.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.4",
+    "@types/pdfkit": "0.17.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "concurrently": "10.0.7",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

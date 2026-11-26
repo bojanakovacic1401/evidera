@@ -1,0 +1,20 @@
+{
+  "id": "BM-114",
+  "kind": "invoice",
+  "title": "Račun za poslovni ručak",
+  "pages": [
+    {
+      "page": 1,
+      "anchors": [
+        { "id": "stavka-1", "text": "Bistro Most · 14.11.2026. · Poslovni ručak (reprezentacija) · TX-003 · 18.000,00 RSD" }
+      ]
+    }
+  ],
+  "transactionId": "TX-003",
+  "issuedOn": "2026-11-14",
+  "party": "Bistro Most",
+  "amountMinor": 1800000,
+  "currency": "RSD",
+  "category": "representation",
+  "anchorId": "stavka-1"
+}

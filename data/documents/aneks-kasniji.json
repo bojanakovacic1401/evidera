@@ -1,0 +1,17 @@
+{
+  "id": "A-02",
+  "kind": "amendment",
+  "title": "Aneks ugovora sa važenjem od 20.11.",
+  "agreementId": "U-01",
+  "pages": [
+    {
+      "page": 1,
+      "anchors": [
+        { "id": "izmena-clana-4", "text": "Od 20.11.2026. do 30.11.2026. menja se član 4 ugovora U-01. Ukupan limit reprezentacije je 20.000,00 RSD." }
+      ]
+    }
+  ],
+  "rules": [
+    { "category": "representation", "validFrom": "2026-11-20", "validTo": "2026-11-30", "allowed": true, "limitMinor": 2000000, "anchorId": "izmena-clana-4", "replacesAnchorId": "clan-4" }
+  ]
+}

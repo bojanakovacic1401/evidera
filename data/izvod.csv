@@ -1,0 +1,4 @@
+id,date,direction,amount,currency,party
+TX-001,2026-11-02,inflow,200000.00,RSD,Fond za mlade
+TX-002,2026-11-09,outflow,30000.00,RSD,Studio Oprema
+TX-003,2026-11-14,outflow,18000.00,RSD,Bistro Most
