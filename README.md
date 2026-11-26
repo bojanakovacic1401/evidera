@@ -1,8 +1,43 @@
 # Evidera
 
-Evidera povezuje bankovni izvod, račun i ugovor o grantu. Tri Mozaik agenta proveravaju plaćanje, račun i primenljivu odredbu. Korisnik otvara dokaze i potvrđuje koje stavke ulaze u nacrt izveštaja.
+Evidera reviews grant expenses by linking bank payments to invoices and checking the agreement in force on the payment date. Open the underlying evidence to review each finding and decide what goes into the donor report.
 
-## Pokretanje
+## Run locally
+
+Use **Node.js 24**. Open a terminal in the extracted `evidera` folder or the source checkout, next to `package.json`.
+
+**Windows PowerShell**
+
+```powershell
+npm.cmd ci --include=dev
+npm.cmd run demo
+```
+
+**macOS or Linux**
+
+```sh
+npm ci --include=dev
+npm run demo
+```
+
+When the server prints its address, open [Evidera on port 3001](http://127.0.0.1:3001/). The default mode uses local checks and bundled demo data. API keys are optional and enable live inference and traces through JigJoy and Mozaik Cloud.
+
+## Verify the demo
+
+1. Click **EN** in the top bar. Open the project selector and choose **Payment matching demo**.
+2. Open **Documents → Add document → Demo invoice with a statement reference**. The **Invoice and payment matching** section shows **Payment linked** for **BM-401** and marks **UP-101** as **Linked**.
+3. Open **Invoice BM-401** and the **Statement line** for **UP-101** to inspect the source documents. Open the **UP-101** expense. Its status is **Over limit** by **8,000 RSD**. **Review history** shows the agent findings and evidence.
+
+### Export a draft from the same project
+
+1. Return via **Back to expenses** and open **Documents**. Add **Demo invoice paid in two instalments**, then click **Confirm instalments**. The two payments add up to **12,000 RSD**.
+2. Open **Reports**, tick **Select all eligible expenses**, then click **Continue → Generate draft → Download PDF**. The draft contains the two instalments and their evidence references.
+
+Run the automated checks in a second terminal with `npm.cmd test` on Windows or `npm test` on macOS and Linux.
+
+## Pokretanje na srpskom
+
+Evidera povezuje bankovni izvod, račun i ugovor o grantu. Tri Mozaik agenta proveravaju plaćanje, račun i primenljivu odredbu. Korisnik otvara dokaze i potvrđuje koje stavke ulaze u nacrt izveštaja.
 
 Potreban je Node.js 24. Otvori raspakovani folder `evidera` u VS Code-u.
 
@@ -10,10 +45,10 @@ Pokreni ove komande u Windows PowerShell-u.
 
 ```powershell
 npm.cmd ci --include=dev
-npm.cmd run dev
+npm.cmd run demo
 ```
 
-U macOS ili Linux terminalu koristi `npm ci` i `npm run dev`. Otvori [Evidera](http://127.0.0.1:5173/). Express sluša na portu 3001, a Vite prosleđuje `/api` zahteve. `npm run demo` pravi build i pokreće aplikaciju i API na portu 3001.
+Na macOS-u ili Linux-u koristi `npm ci --include=dev` i `npm run demo`. Kada server ispiše adresu, otvori [Evidera na portu 3001](http://127.0.0.1:3001/). Za razvoj sa automatskim osvežavanjem koristi `npm.cmd run dev` na Windows-u ili `npm run dev` na macOS-u i Linux-u. Vite tada sluša na portu 5173, a Express API na portu 3001.
 
 Na početku se učitava sintetički projekat **Zajednica 2025**. Promene i novokreirani projekti čuvaju se u memoriji dok je server pokrenut. Izveštaj možeš da preuzmeš kao PDF ili CSV.
 
@@ -76,7 +111,7 @@ JIGJOY_API_KEY=OVDE_JIGJOY_KLJUC
 
 JigJoy određuje koji Claude model radi u deploymentu. Vrednost `NAMENSKI_AI_MODEL` prikazuje se u istoriji provere. Serverski `.env` je isključen iz Gita. Za probu koristi postojeće sintetičke podatke.
 
-Ponovo pokreni `npm.cmd run dev`. Otvori **Pregledaj troškove → Poslovni ručak – sastanak projektnog tima → Istorija provere → Proveri AI modelom**. U rezultatu se prikazuju tri početna izvršavanja i vreme njihovog preklapanja. Kada nalazi o računu i ugovoru odgovaraju izvorima, agent ugovora izvršava međusobnu proveru. Backend validira svaki vraćeni ID i obračunava limit u parama. Izostanak odgovora ili neispravan nalaz ostavlja trošak u proveri.
+Ponovo pokreni Evidera. Otvori **Pregledaj troškove → Poslovni ručak – sastanak projektnog tima → Istorija provere → Proveri AI modelom**. U rezultatu se prikazuju tri početna izvršavanja i vreme njihovog preklapanja. Kada nalazi o računu i ugovoru odgovaraju izvorima, agent ugovora izvršava međusobnu proveru. Backend validira svaki vraćeni ID i obračunava limit u parama. Izostanak odgovora ili neispravan nalaz ostavlja trošak u proveri.
 
 Dodavanje računa ili aneksa automatski pokreće proveru pogođenih troškova u podešenom AI režimu. U lokalnom demou isti tok koristi lokalne agente. Ako Plaćanje prijavi neslaganje, u istoriji provere vidiš koje polje treba pregledati. Za rad bez eksternog modela postavi `NAMENSKI_AI_ENABLED=0`. OpenAI adapter se aktivira sa `NAMENSKI_AI_PROVIDER=openai` i `OPENAI_API_KEY`.
 
