@@ -144,3 +144,5 @@ Za prikaz uparivanja uživo uključi AI i Mozaik Cloud u `.env`, pa u demo proje
 npm.cmd test
 npm.cmd run build
 ```
+
+
